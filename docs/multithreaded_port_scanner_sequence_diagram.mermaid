@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant UI as GUIInterface
+    participant SE as ScannerEngine
+    participant TM as ThreadingModule
+    participant DEL as DataExportLayer
+    UI->>SE: get_user_input()
+    SE->>TM: create_threads(scan_ports, args)
+    TM->>SE: manage_threads(threads)
+    SE->>UI: display_results(results)
+    UI->>DEL: export_to_excel(data, filename)
+    UI->>DEL: export_to_csv(data, filename)
+    UI->>DEL: export_to_pdf(data, filename)

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Scan output (may contain real IPs and hosts)
+scan_results/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local run
+scanner_tool/static/**/*.bak
+
+# Secrets
+.env

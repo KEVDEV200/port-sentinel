@@ -1,0 +1,21 @@
+classDiagram
+    class ScannerEngine {
+        +scan_ports(hosts: list, ports: list) dict
+        +fetch_service_info(port: int) str
+    }
+    class ThreadingModule {
+        +create_threads(task: function, args: tuple) list
+        +manage_threads(threads: list)
+    }
+    class GUIInterface {
+        +display_results(results: dict)
+        +get_user_input() dict
+    }
+    class DataExportLayer {
+        +export_to_excel(data: dict, filename: str)
+        +export_to_csv(data: dict, filename: str)
+        +export_to_pdf(data: dict, filename: str)
+    }
+    ScannerEngine --> ThreadingModule
+    GUIInterface --> ScannerEngine
+    GUIInterface --> DataExportLayer

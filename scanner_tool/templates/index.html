@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Port Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Interactive background elements -->
+    <div class="hud-element hud-element-1"></div>
+    <div class="hud-element hud-element-2"></div>
+    <div class="tech-circuit tech-circuit-1"></div>
+    <div class="tech-circuit tech-circuit-2"></div>
+    
+    <!-- Network scanning visualization -->
+    <div class="network-nodes">
+        <div class="network-node node-1"></div>
+        <div class="network-node node-2"></div>
+        <div class="network-node node-3"></div>
+        <div class="network-node node-4"></div>
+        <div class="network-connection conn-1"></div>
+        <div class="network-connection conn-2"></div>
+        <div class="port-indicator port-22"></div>
+        <div class="port-indicator port-80"></div>
+        <div class="port-indicator port-443"></div>
+    </div>
+
+    <div class="container">
+        <div class="cyber-lines-top"></div>
+        <div class="cyber-lines-bottom"></div>
+
+        <header>
+            <div class="cyber-header">
+                <span class="cyber-glitch">PORT // SCANNER // PROTOCOL</span>
+                <h1>Advanced Network Reconnaissance</h1>
+                <p class="subtitle">Penetrate networks and map service vulnerabilities</p>
+                <div class="cyber-scanner"></div>
+            </div>
+        </header>
+
+        <div class="card scan-config">
+            <h2>Scan Configuration</h2>
+            <div class="form-group">
+                <label for="target">Target Host:</label>
+                <div class="input-group">
+                    <input type="text" id="target" name="target" placeholder="Enter IP address or hostname" class="form-control">
+                    <button onclick="useLocalIP()" class="btn btn-secondary">Use Local IP</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="port-range">Port Range:</label>
+                <div class="input-group">
+                    <input type="text" id="port-range" name="port-range" placeholder="e.g., 80,443,8000-8100" class="form-control" value="21,22,23,25,80,443,3306,8080">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="use-predefined" name="use-predefined" checked>
+                        <label for="use-predefined">Use Predefined Ports</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="scan-technique">Scan Technique:</label>
+                <select id="scan-technique" name="scan-technique" class="form-control">
+                    <option value="tcp_connect" selected>TCP Connect Scan (Default)</option>
+                </select>
+                <small class="help-text">TCP Connect is the only scan type in this version.</small>
+            </div>
+
+            <div class="form-group advanced">
+                <label for="threads">Threads:</label>
+                <input type="number" id="threads" name="threads" value="10" min="1" max="100" class="form-control-sm">
+
+                <label for="timeout">Timeout (s):</label>
+                <input type="number" id="timeout" name="timeout" value="1.0" min="0.1" max="10" step="0.1" class="form-control-sm">
+            </div>
+
+            <div class="button-group">
+                <button id="scan-button" onclick="startScan()" class="btn btn-primary">Start Scan</button>
+                <button id="stop-button" onclick="stopScan()" class="btn btn-danger" disabled>Stop Scan</button>
+                <button id="export-button" onclick="showExportOptions()" class="btn btn-success" disabled>Export Results</button>
+                <button onclick="clearResults()" class="btn btn-secondary">Clear</button>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-label">Progress:</div>
+            <div class="progress">
+                <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+            </div>
+            <div id="status-label" class="status-label">Ready</div>
+        </div>
+
+        <div class="card results-section">
+            <div class="tab-navigation">
+                <button class="tab-button active" onclick="showTab('table-view')">Table View</button>
+                <button class="tab-button" onclick="showTab('log-view')">Log View</button>
+            </div>
+
+            <div id="table-view" class="tab-content active">
+                <div class="table-container tech-table">
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th>Host</th>
+                                <th>Port</th>
+                                <th>Status</th>
+                                <th>Service</th>
+                                <th>Version</th>
+                                <th>Server</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body">
+                            <!-- Results will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="log-view" class="tab-content">
+                <div id="log-container" class="log-container">
+                    <!-- Logs will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <div id="export-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button" onclick="closeExportModal()">&times;</span>
+                <h2>Export Scan Results</h2>
+                <p class="export-description">Choose the file format for exporting your scan results:</p>
+                <div class="export-options">
+                    <button onclick="exportResults('csv')" class="btn btn-primary export-btn">
+                        <span class="export-icon">📊</span>
+                        <span class="export-text">
+                            <strong>CSV File</strong>
+                            <small>Comma-separated values for spreadsheets</small>
+                        </span>
+                    </button>
+                    <button onclick="exportResults('excel')" class="btn btn-primary export-btn">
+                        <span class="export-icon">📈</span>
+                        <span class="export-text">
+                            <strong>Excel File</strong>
+                            <small>Formatted spreadsheet with styling</small>
+                        </span>
+                    </button>
+                    <button onclick="exportResults('pdf')" class="btn btn-primary export-btn">
+                        <span class="export-icon">📄</span>
+                        <span class="export-text">
+                            <strong>PDF Report</strong>
+                            <small>Professional document format</small>
+                        </span>
+                    </button>
+                    <button onclick="closeExportModal()" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Port Scanner v1.0.0 | <span id="current-time"></span></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

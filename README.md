@@ -8,20 +8,23 @@ I built it as my final-year project for the BSc (Hons) in Cybersecurity and Digi
 
 ## Screenshots
 
-![Web interface showing ports 135 and 445 open on 127.0.0.1](docs/screenshots/01-web-results.png.png)
+![Web interface showing ports 135 and 445 open on 127.0.0.1](docs/screenshots/01-web-results.png)
 *Results of a localhost scan in the web interface.*
 
-![Web interface with the progress bar and log view during a scan](docs/screenshots/02-scan-progress.png.png)
+![Web interface with the progress bar and log view during a scan](docs/screenshots/02-scan-progress.png)
 *A scan in progress, with the live log and stop button.*
 
-![Export dialog offering CSV, Excel and PDF](docs/screenshots/03.1-export.png.png)
+![Export dialog offering CSV, Excel and PDF](docs/screenshots/03.1-export.png)
 *Choosing an export format.*
 
-![PDF report listing the open ports on 127.0.0.1](docs/screenshots/03.2-export.png.png)
+![PDF report listing the open ports on 127.0.0.1](docs/screenshots/03.2-export.png)
 *The exported PDF report.*
 
-![Web interface log view after a completed scan](docs/screenshots/04-terminal.png.png)
+![Web interface log view after a completed scan](docs/screenshots/04-log-view.png)
 *The log view after a completed scan.*
+
+![Terminal version scanning 127.0.0.1](docs/screenshots/05-terminal-scan.png)
+*The terminal version scanning ports on localhost.*
 
 ## Features
 
@@ -60,6 +63,7 @@ python main.py -t 127.0.0.1 -p 1-1024 -n 20
 ```
 
 Run it with no arguments for an interactive prompt.
+See the [terminal screenshot](docs/screenshots/05-terminal-scan.png).
 
 ## How it works
 
